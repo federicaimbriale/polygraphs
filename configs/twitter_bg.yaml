@@ -1,0 +1,21 @@
+init.kind: "uniform"
+# Chance that action B is better than action A
+epsilon: 0.001
+# # # Kind and size of network 
+network.kind: "gml"
+network.gml.name: "Twitter3"
+network.gml.path: "/home/f.imbriale/TwitterA3_Updated.gml"
+trials: 64
+# # # Enable logging; print progress every 100 steps
+logging.enabled: True
+logging.interval: 100
+# # # Enable snapshots; take one every 100 steps
+snapshots.enabled: True
+snapshots.interval: 100
+# # # Run 1,000 steps per simulation; repeat simulation 10 times
+simulation.steps: 10000
+simulation.repeats: 3
+# # # Set seed
+seed: 122222249
+# # # Set model
+op: "BalaGoyalOp"
