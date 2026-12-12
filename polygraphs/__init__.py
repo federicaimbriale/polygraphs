@@ -283,7 +283,7 @@ def simulate_(
     while cond(step):
         step += 1
 	# Update FactCheckersOp with current step
-        if isinstance(model, ops.BaseFactCheckersOp):
+        if isinstance(model, ops.BaseFactCheckersModOp):
             model.set_current_step(step)
             model.block(graph, params) 
         # Forward operation on the graph
@@ -329,6 +329,20 @@ def simulate_(
     ) + terminated
 
 
+FACT_CHECKER = 0
+
+
+def _agent_beliefs(graph):
+    """
+    Beliefs of all nodes except fact-checkers, whose beliefs are fixed.
+    Only fact-checking ops set the `group` node attribute.
+    """
+    beliefs = graph.ndata["beliefs"]
+    if "group" in graph.ndata:
+        beliefs = beliefs[graph.ndata["group"] != FACT_CHECKER]
+    return beliefs
+
+
 def undefined(graph):
     """
     Returns `True` is graph beliefs contain undefined values (`nan` or `inf`).
@@ -343,7 +357,7 @@ def consensus(graph, lowerupper=0.99):
     Returns action ('A', 'B', or '?') agreed by all agents in the network.
     """
     if converged(graph, lowerupper=lowerupper):
-        belief = graph.ndata["beliefs"]
+        belief = _agent_beliefs(graph)
         return "B" if torch.all(torch.gt(belief, lowerupper)) else "A"
     return "?"
 
@@ -352,7 +366,7 @@ def converged(graph, upperlower=0.5, lowerupper=0.99):
     """
     Returns `True` if graph has converged.
     """
-    tensor = graph.ndata["beliefs"]
+    tensor = _agent_beliefs(graph)
     result = torch.all(torch.gt(tensor, lowerupper)) or torch.all(
         torch.le(tensor, upperlower)
     )
@@ -366,7 +380,7 @@ def polarized(graph, mistrust=0.0, upperlower=0.5, lowerupper=0.99):
     # pylint: disable=invalid-name
     if not mistrust:
         return False
-    tensor = graph.ndata["beliefs"]
+    tensor = _agent_beliefs(graph)
     # All nodes have decided which action to take (e.g. A or B)
     c = torch.all(torch.gt(tensor, lowerupper) | torch.le(tensor, upperlower))
     # There is at least one strong believer

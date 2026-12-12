@@ -31,8 +31,17 @@ from .complex import (
 
 from .weightedops import BalaGoyalWeighted2Op, BalaGoyalWeightedOp
 
-from .fact_checking import BaseFactCheckersOp, FactCheckersGulBinOp, FactCheckersGulNegEpsOp
-
+from .fact_checking import (
+    BaseFactCheckersModOp, 
+    FactCheckersGulBinModOp, 
+    FactCheckersGulNegEpsModOp,
+    FactCheckersCentralModOp,
+    UnreliableCentralModOp,
+    UnreliableCentralGulBinModOp,
+    UnreliableCentralGulNegEpsModOp,
+    FactCheckersCentralGulNegEpsModOp,
+    FactCheckersCentralGulBinModOp
+)
 
 __all__ = [
     "PolyGraphOp",
@@ -54,9 +63,12 @@ __all__ = [
     "UnreliableNetworkModifiedAlignedNegativeEpsOp",
     "BalaGoyalWeightedOp",
     "BalaGoyalWeighted2Op",
-    "FactCheckersGulBinOp",
-    "FactCheckersGulNegEpsOp"
-    
+    "FactCheckersGulBinModOp",
+    "FactCheckersGulNegEpsModOp",
+    "FactCheckersCentralGulBinModOp",
+    "FactCheckersCentralGulNegEpsModOp",
+    "UnreliableCentralGulBinModOp",
+    "UnreliableCentralGulNegEpsModOp", 
 ]
 
 
